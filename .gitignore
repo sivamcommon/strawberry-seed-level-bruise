@@ -1,0 +1,10 @@
+# Generated inference outputs & exports
+outputs/
+outputs_4k/
+outputs_test/
+models/exported/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.DS_Store

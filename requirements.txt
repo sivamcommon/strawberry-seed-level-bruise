@@ -1,0 +1,8 @@
+rfdetr
+ultralytics
+supervision
+scikit-learn
+numpy
+pillow
+# For video files / webcam / RTSP streams on Jetson (or use system OpenCV from JetPack):
+# opencv-python
