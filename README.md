@@ -27,12 +27,31 @@ pip install -r requirements.txt
 python run_jetson.py --source path/to/images --save-crops --save-json
 ```
 
-### Run on Video, Webcam, or RTSP Stream
-```bash
-python run_jetson.py --source 0 --show
-# or
-python run_jetson.py --source test_video.mp4 --fp16
-```
+### Run on Camera Feed (Live / Remote SSH)
+
+1. **Remote SSH live browser view (no monitor needed on Jetson):**
+   On the Jetson:
+   ```bash
+   # USB camera (check /dev/video* with `ls /dev/video*`):
+   python run_jetson.py --source 0 --cam-width 1920 --cam-height 1080 --fp16 --web-port 8080
+
+   # Jetson CSI ribbon camera (IMX219 / IMX477):
+   python run_jetson.py --source csi:0 --cam-width 1920 --cam-height 1080 --fp16 --web-port 8080
+   ```
+   Then open `http://<jetson-ip>:8080/` in your laptop browser (or forward over SSH: `ssh -L 8080:localhost:8080 <user>@<jetson-ip>` and open `http://localhost:8080/`).
+
+2. **Monitor attached directly to Jetson (local OpenCV window):**
+   ```bash
+   python run_jetson.py --source 0 --cam-width 1920 --cam-height 1080 --fp16 --show
+   ```
+   *(Press `s` to save a snapshot, `q` to quit. Add `--save-video` or `--save-snapshots` to save recordings.)*
+
+3. **Video file or RTSP IP camera:**
+   ```bash
+   python run_jetson.py --source rtsp://... --fp16 --web-port 8080
+   # or
+   python run_jetson.py --source test_video.mp4 --fp16 --save-video
+   ```
 
 ### Key Flags
 - `--fp16`: Use FP16 compiled RF-DETR snapshot on Jetson CUDA GPU.

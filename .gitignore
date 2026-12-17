@@ -1,7 +1,5 @@
 # Generated inference outputs & exports
-outputs/
-outputs_4k/
-outputs_test/
+outputs*/
 models/exported/
 
 # Python caches
